@@ -32,7 +32,7 @@ export const WorksMobile = () => {
             {/* 1. HEADER & CATEGORY SELECTOR */}
             <div className="z-10 w-full flex flex-col items-center gap-6 mb-8">
                 <FadeIn delay={0.1} duration={1}>
-                    <ParallaxText className="text-[20vw] leading-none text-brand-pink/20 select-none tracking-tighter drop-shadow-sm">
+                    <ParallaxText className="text-[clamp(3.5rem,20vw,9rem)] leading-none text-brand-pink/20 select-none tracking-tighter drop-shadow-sm">
                         {works.heading}
                     </ParallaxText>
                 </FadeIn>
@@ -63,7 +63,7 @@ export const WorksMobile = () => {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -10 }}
-                        className="text-center max-w-sm"
+                        className="text-center max-w-sm md:max-w-xl"
                     >
                         <h2 className="font-display font-bold text-2xl text-brand-pink uppercase mb-2">
                             {activeCategory.title}
@@ -76,7 +76,7 @@ export const WorksMobile = () => {
             </div>
 
             {/* 2. VERTICAL LIST / GRID */}
-            <div className="z-10 w-full flex flex-col gap-6 pb-12">
+            <div className="z-10 w-full grid sm:grid-cols-2 gap-6 pb-12">
                 <AnimatePresence mode="popLayout">
                     {activeCategory.images.map((img, index) => (
                         <motion.div
@@ -93,7 +93,7 @@ export const WorksMobile = () => {
                                 alt={`Work ${index + 1}`}
                                 fill
                                 className="object-cover"
-                                sizes="(max-width: 768px) 100vw, 50vw"
+                                sizes="(max-width: 640px) 100vw, 50vw"
                                 priority={index < 2}
                             />
                         </motion.div>

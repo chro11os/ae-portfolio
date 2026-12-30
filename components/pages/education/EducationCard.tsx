@@ -10,7 +10,7 @@ interface EducationCardProps {
 
 export const EducationCard = ({ activeItem, index }: EducationCardProps) => {
   return (
-    <div className="col-span-8 h-full">
+    <div className="h-full">
       {/* PERSISTENT SCROLL ENTRY: The whole card block fades in when scrolled to */}
       <FadeIn direction="up" delay={0.2} duration={0.8} className="h-full">
         {/* key remounts the card on switch, replaying animate-card-in / animate-number-in */}
@@ -19,9 +19,9 @@ export const EducationCard = ({ activeItem, index }: EducationCardProps) => {
             className="
                 animate-card-in
                 relative 
-                surface-raised
-                p-12 rounded-[2.5rem] 
-                min-h-[450px] flex flex-col justify-center 
+                surface-raised overflow-hidden
+                p-12 short:p-9 rounded-[2.5rem] 
+                min-h-[450px] short:min-h-[360px] flex flex-col justify-center 
                 will-change-transform
             "
         >
@@ -40,7 +40,7 @@ export const EducationCard = ({ activeItem, index }: EducationCardProps) => {
             {/* TITLE */}
             <h2 className="
                 font-display font-bold 
-                text-[3.5rem] md:text-[4.5rem] 
+                text-[4.5rem] short:text-[3.25rem] 
                 text-gray-900 mb-4 
                 uppercase leading-[0.9] tracking-tighter
                 drop-shadow-sm

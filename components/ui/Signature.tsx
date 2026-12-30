@@ -11,8 +11,8 @@ export const Signature = () => (
       Presented By
     </p>
     
-    {/* LINE 2: Forced into a single line regardless of screen size */}
-    <div className="whitespace-nowrap">
+    {/* LINE 2: wraps on phones so it clears the portrait */}
+    <div className="ml-auto max-w-28 sm:max-w-none sm:whitespace-nowrap">
       <h2 className="font-display font-bold text-brand-pink text-[min(4.5vw,1.2rem)] md:text-xl lg:text-2xl uppercase leading-none tracking-tighter">
         {portfolioConfig.personal.name}
       </h2>

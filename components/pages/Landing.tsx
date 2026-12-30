@@ -2,7 +2,7 @@
 import React from "react";
 import Image from "next/image";
 import { Section } from "../ui/Section";
-import { BigDisplay, BodyText, SectionHeading } from "../ui/Typography";
+import { BigDisplay, BodyText } from "../ui/Typography";
 import { Signature } from "../ui/Signature";
 import { FadeIn } from "../ui/FadeIn";
 import { portfolioConfig } from "../../config/portfolio";
@@ -12,17 +12,23 @@ export const Landing = () => {
 
   return (
     <Section className="relative flex flex-col justify-center overflow-hidden">
-      {/* LOGO */}
-      <FadeIn delay={0.5} className="absolute top-6 right-6 md:top-12 md:right-12 z-50">
-        <SectionHeading className="text-lg md:text-xl">{personal.logo}</SectionHeading>
-      </FadeIn>
-
       {/* GIANT TEXT CONTAINER - Moved higher up using items-start and padding-top */}
-      <div className="absolute inset-0 flex items-start justify-center z-0 pointer-events-none px-4 pt-[15vh] md:pt-[10vh]">
+      <div className="absolute inset-0 flex flex-col items-center z-0 pointer-events-none px-4 pt-[12vh] md:pt-[10vh]">
         <FadeIn duration={1}>
-          <BigDisplay className="text-[clamp(3.5rem,12vw,10rem)] text-brand-pink drop-shadow-[0_15px_15px_rgba(0,0,0,0.08)] text-center w-full uppercase">
+          <BigDisplay className="text-[clamp(3.5rem,min(15vw,28vh),12rem)] leading-tight md:leading-normal text-brand-pink drop-shadow-[0_15px_15px_rgba(0,0,0,0.08)] text-center w-full uppercase">
             {landing.heading}
           </BigDisplay>
+        </FadeIn>
+
+        {/* SUBHEADING - under the name on phones, right edge from md up */}
+        <FadeIn 
+          direction="left" 
+          delay={0.4}
+          className="mt-3 text-center md:mt-0 md:absolute md:top-1/2 md:-translate-y-1/2 md:right-12 md:text-right md:max-w-xs [@media(max-height:500px)]:md:top-[62%]"
+        >
+          <BodyText className="text-sm md:text-xl lg:text-2xl uppercase tracking-widest whitespace-pre-line leading-tight">
+            {landing.subHeading}
+          </BodyText>
         </FadeIn>
       </div>
 
@@ -44,21 +50,8 @@ export const Landing = () => {
         </div>
       </FadeIn>
 
-      {/* SUBHEADING */}
-      <FadeIn 
-        direction="left" 
-        delay={0.4}
-        className="absolute bottom-[25%] md:top-1/2 md:-translate-y-1/2 right-6 md:right-12 z-20 text-right max-w-[200px] md:max-w-xs"
-      >
-        <BodyText className="text-sm md:text-xl lg:text-2xl uppercase tracking-widest whitespace-pre-line leading-tight">
-          {landing.subHeading}
-        </BodyText>
-      </FadeIn>
-
       {/* SIGNATURE */}
-      <div className="absolute bottom-6 right-6 md:bottom-12 md:right-12 z-50">
-        <Signature />
-      </div>
+      <Signature />
     </Section>
   );
 };

@@ -34,8 +34,9 @@ components/pages/<x>/  one folder per section:
     XDesktop.tsx       lg+ layout, fixed h-screen
     XMobile.tsx        < lg layout, flowing height
                        page.tsx pairs them with <Responsive mobile desktop> (components/ui/Responsive.tsx)
-components/ui/         shared primitives (Section, FadeIn, Button, Input, Typography, Navbar, Responsive, ...)
-hooks/                 useContactForm (mailto)
+                       Landing.tsx and Contact.tsx are single responsive components instead
+components/ui/         shared primitives (Section, FadeIn, Button, Typography, Navbar, Responsive, ...)
+hooks/                 useInfiniteLoop (unused)
 public/works-assets/   gallery images, referenced by path from config
 ```
 
@@ -44,18 +45,22 @@ public/works-assets/   gallery images, referenced by path from config
 - Brand tokens in `app/globals.css` `@theme`: `brand-bg #EBEBEB`, `brand-pink #F04A75`, `brand-text #333`. Use `text-brand-pink` etc., never raw hex.
 - Headings: `font-display font-bold uppercase`. Body: `font-sans`.
 - Surfaces are 3D, **not glassmorphism**: `surface-raised` (cards, bars, secondary buttons) and `surface-inset` (inputs, active tabs, hover/pressed states, detail wells), defined as `@utility` in `globals.css`. Don't add `backdrop-blur`/`bg-white/NN` glass panels; the only blur left is the dark full-screen overlays (lightbox, PaperViewer). Don't stack `shadow-*` on a surface — it replaces the 3D shadow.
-- Every section root is `<Section>` (min-h-screen mobile, h-screen + overflow-hidden on lg).
+- Every section root is `<Section>`: flowing `min-h-screen` by default, locked to `h-screen` + `overflow-hidden` under the `fit:` variant.
+- Custom variants (`globals.css`): `fit:` = lg and at least 38rem tall; `short:` = lg and at most 50rem tall (small laptops), use it to tighten sizes; `nav-open:` = Navbar hovered, tapped open or keyboard-focused.
 - Scroll-in animation = wrap in `<FadeIn direction delay>`; it animates once (`once: true`), 0.5 s, and halves the `delay` you pass. Keep motion snappy — the site previously felt slow from long fades, a 2.2 s Lenis glide and a 3.5 s preloader.
 - Relative imports (`../../ui/X`) are the norm; `@/` alias exists but is only used once.
-- Mobile and desktop are separate components. A change to one section usually needs doing in both.
+- Mobile and desktop are separate components (except Landing and Contact). A change to one section usually needs doing in both.
 
 ## Gotchas
 
 - Both mobile and desktop trees are mounted at once and hidden with CSS — state is not shared between them, and effects/ScrollTriggers run twice.
 - Images in `public/` are huge (up to 28 MB PNGs, 236 MB total). Always render through `next/image`; a raw `<img>` or CSS `background-image` ships the original file.
 - Photography filenames mix `.JPG` and `.jpg` — paths are case-sensitive on Linux/Vercel.
-- Education desktop: hovering a tree item (`onMouseEnter` in EducationTree) switches the card; there is no click or scroll selection.
+- Education desktop: hovering, focusing or clicking a tree item (a `<button>` in EducationTree) switches the card.
 - `data-lenis-prevent` is required on any inner scroll container (see Works grid) or Lenis hijacks the wheel.
 - Font variable classes (`rubik.variable`, `oswald.variable`) must stay on `<html>`, not `<body>` — `@theme` resolves `--font-sans`/`--font-display` on `:root`. On `<body>` the site silently falls back to the system font (it did until 2026-09-29).
-- Desktop sections are exactly one screen tall with `overflow-hidden`, and `Section`'s `lg:py-0` overrides any `py-*` you pass. If content is taller than the viewport it gets clipped top *and* bottom (inner wrappers are `justify-center`) — check at 1024×768.
-- The Navbar is `fixed` top-left, collapsed to one menu button; section buttons are zero-width until the `group/nav` is hovered or focus-within. Magnification skips buttons narrower than 40px (still expanding).
+- Under `fit:`, sections are exactly one screen tall and `fit:py-0` overrides any `py-*` you pass. Taller content gets clipped top *and* bottom, so check at 1024×768 and 1280×620.
+- The Navbar is `fixed`, collapsed to one menu button: top-right and opening downward on phones, top-left and opening rightward from `md`. Magnification only runs with a mouse, and skips buttons narrower than 40px (still expanding).
+- `BigDisplay` has no default size: always pass a `text-[...]`.
+- Never put comments inside a `className` string. Tailwind reads the words as classes (a comment containing "invisible" hid the nav buttons).
+- `bg-clip-text` only paints inside the line box, so keep `leading` at 1 or more on gradient headings or the letters get cut off.

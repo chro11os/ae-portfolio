@@ -15,7 +15,7 @@ export const AboutDesktop = () => {
         >
 
             {/* MAIN CONTAINER */}
-            <div className="w-full max-w-[90rem] mx-auto px-12 relative z-20 h-full flex flex-row items-center gap-20">
+            <div className="w-full max-w-[90rem] mx-auto px-12 relative z-20 h-full flex flex-row items-center gap-20 short:gap-10">
 
                 {/* --- LEFT COLUMN: Portrait fading into the page, title over the fade --- */}
                 <div className="relative flex-1 flex flex-col items-center justify-center">
@@ -64,11 +64,12 @@ export const AboutDesktop = () => {
                                 alt="Winter Portrait"
                                 fill
                                 className="object-contain object-bottom"
+                                sizes="280px"
                             />
                         </FadeIn>
 
                         {/* BIO TEXT BLOCK */}
-                        <div className="space-y-6 text-[0.95rem] leading-relaxed text-brand-text/80 font-medium text-justify">
+                        <div className="space-y-6 short:space-y-4 text-[0.95rem] short:text-sm leading-relaxed short:leading-normal text-brand-text/80 font-medium text-justify">
                             <FadeIn direction="up" delay={0.4}><p>{about.bioP1}</p></FadeIn>
                             <FadeIn direction="up" delay={0.5}><p>{about.bioP2}</p></FadeIn>
                             <FadeIn direction="up" delay={0.6}><p>{about.bioP3}</p></FadeIn>
@@ -76,7 +77,7 @@ export const AboutDesktop = () => {
                     </div>
 
                     {/* QUOTE BLOCK */}
-                    <div className="w-full flex justify-end mt-12 pr-4 relative clear-both">
+                    <div className="w-full flex justify-end mt-12 short:mt-4 pr-4 relative clear-both">
                         <FadeIn direction="up" delay={0.7} className="max-w-sm text-right z-20">
                             <blockquote className="font-display text-lg text-brand-pink italic leading-snug mb-3">
                                 {about.quote}

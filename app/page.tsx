@@ -11,8 +11,7 @@ import { WorksMobile } from "../components/pages/works/WorksMobile";
 import { WorksDesktop } from "../components/pages/works/WorksDesktop";
 import { PapersMobile } from "../components/pages/papers/PapersMobile";
 import { PapersDesktop } from "../components/pages/papers/PapersDesktop";
-import { ContactMobile } from "../components/pages/contact/ContactMobile";
-import { ContactDesktop } from "../components/pages/contact/ContactDesktop";
+import { Contact } from "../components/pages/Contact";
 
 // Order here is page order. ids are the Navbar's scroll targets (see navItems in Navbar.tsx).
 const sections = [
@@ -22,7 +21,7 @@ const sections = [
   { id: "skills", content: <Responsive mobile={<SkillsMobile />} desktop={<SkillsDesktop />} /> },
   { id: "works", content: <Responsive mobile={<WorksMobile />} desktop={<WorksDesktop />} /> },
   { id: "papers", content: <Responsive mobile={<PapersMobile />} desktop={<PapersDesktop />} /> },
-  { id: "contact", content: <Responsive mobile={<ContactMobile />} desktop={<ContactDesktop />} /> },
+  { id: "contact", content: <Contact /> },
 ];
 
 export default function Home() {

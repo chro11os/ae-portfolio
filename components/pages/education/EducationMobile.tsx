@@ -16,17 +16,17 @@ export const EducationMobile = () => {
 
   return (
     // MOBILE RULES: min-h-screen, fluid scroll
-    <Section id="education-mobile" className="flex lg:hidden flex-col justify-start px-6 pt-24 pb-32 min-h-screen">
+    <Section id="education-mobile" className="flex lg:hidden flex-col justify-start px-6 pt-24 md:px-12 md:pt-32 pb-32 min-h-screen">
       
       {/* HEADER: Adjusted size to prevent overflow */}
       <div className="mb-12 w-full">
         <FadeIn direction="down">
-          <h1 className="font-display font-bold text-[12vw] leading-[0.8] text-brand-pink uppercase tracking-tighter">
+          <h1 className="font-display font-bold text-[clamp(2.25rem,12vw,6rem)] leading-none text-brand-pink uppercase tracking-tighter">
             {education.heading}
           </h1>
         </FadeIn>
         <FadeIn direction="down" delay={0.1}>
-          <h1 className="font-display font-bold text-[12vw] leading-[0.8] text-brand-pink/30 uppercase tracking-tighter">
+          <h1 className="font-display font-bold text-[clamp(2.25rem,12vw,6rem)] leading-none text-brand-pink/30 uppercase tracking-tighter">
             {education.heading2}
           </h1>
         </FadeIn>

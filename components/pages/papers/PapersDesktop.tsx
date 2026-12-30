@@ -16,7 +16,7 @@ const PremiumPaperCard = ({ onClick }: { onClick: () => void }) => {
   return (
     <div className="w-full flex justify-center">
       <Tilt 
-        className="group relative w-full max-w-[450px] aspect-[3/4.2]" 
+        className="group relative w-full max-w-[min(450px,55vh)] aspect-[3/4.2]" 
         glare={true}
         rotationIntensity={12}
       >
@@ -43,7 +43,7 @@ const PremiumPaperCard = ({ onClick }: { onClick: () => void }) => {
             </div>
 
             <div className="flex flex-col items-center gap-6" style={{ transform: "translateZ(80px)" }}>
-                <h3 className="font-display font-bold text-brand-pink text-3xl md:text-5xl uppercase leading-[0.9] tracking-tighter">
+                <h3 className="font-display font-bold text-brand-pink text-3xl md:text-5xl short:text-4xl uppercase leading-[0.9] tracking-tighter">
                 {activePaper.title.split(' ').map((word, i) => (
                     <span key={i} className="block">{word}</span>
                 ))}
@@ -72,11 +72,11 @@ export const PapersDesktop = () => {
   const [isViewerOpen, setIsViewerOpen] = useState(false);
 
   return (
-    <Section className="flex flex-row items-center justify-center gap-16 md:gap-32 px-6 max-w-7xl mx-auto">
+    <Section className="flex flex-row items-center justify-center gap-16 md:gap-32 px-12 max-w-7xl mx-auto">
       
       <div className="w-1/2 flex flex-col items-start text-left">
         <FadeIn direction="down" delay={0.1}>
-          <ParallaxText className="text-[clamp(3.5rem,8vw,8rem)] mb-12 text-brand-pink leading-none">
+          <ParallaxText className="text-[clamp(3.5rem,8vw,8rem)] mb-12 short:mb-4 text-brand-pink leading-none">
             {papers.heading}
           </ParallaxText>
         </FadeIn>

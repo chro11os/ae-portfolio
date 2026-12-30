@@ -1,7 +1,8 @@
 "use client";
 import React from "react";
+import { motion } from "framer-motion";
 import { portfolioConfig } from "../../../config/portfolio";
-import { FadeIn } from "../../ui/FadeIn"; // Importing your persistent component
+import { FadeIn } from "../../ui/FadeIn";
 
 interface EducationTreeProps {
   items: typeof portfolioConfig.education.items;
@@ -10,68 +11,64 @@ interface EducationTreeProps {
   university: string;
 }
 
-export const EducationTree = ({ items, selectedId, onSelect, university }: EducationTreeProps) => {
-  return (
-    <div className="col-span-4 flex flex-col justify-start pl-4 relative">
-      
-      {/* UNIVERSITY HEADER - Persistent Fade In */}
-      <FadeIn direction="right" delay={0.1} className="mb-8">
-        <div className="inline-block border-b-4 border-brand-pink pb-2 pr-12">
-          <h3 className="font-display font-bold text-brand-pink text-2xl tracking-[0.1em] uppercase">
-            {university}
-          </h3>
-        </div>
-      </FadeIn>
+export const EducationTree = ({ items, selectedId, onSelect, university }: EducationTreeProps) => (
+  <FadeIn direction="right" delay={0.1}>
+    <h3 className="inline-block border-b-4 border-brand-pink pb-2 mb-4 short:mb-2 font-display font-bold text-brand-pink text-2xl tracking-widest uppercase">
+      {university}
+    </h3>
 
-      {/* TREE STRUCTURE */}
-      <div className="relative">
-        {/* TREE LINE - Persistent Fade In */}
-        <FadeIn direction="up" duration={1} className="absolute left-6 top-0 bottom-12 w-[3px] -translate-x-1/2 z-0">
-             <div className="w-full h-full bg-brand-pink/30" />
-        </FadeIn>
+    {/* Rows have no gaps between them: each draws its own piece of the rail, so the pieces join up */}
+    <ul>
+      {items.map((item, index) => {
+        const isActive = selectedId === item.id;
+        const isFirst = index === 0;
+        const isLast = index === items.length - 1;
+        const startsGroup = isFirst || items[index - 1].category !== item.category;
 
-        <div className="space-y-6 relative z-10">
-          {items.map((item, index) => {
-            const isActive = selectedId === item.id;
-            return (
-              // WRAP EACH ITEM IN FADEIN FOR PERSISTENT SCROLL ANIMATION
-              <FadeIn 
-                key={item.id} 
-                direction="left" 
-                delay={index * 0.1} 
-                className="relative"
+        return (
+          <li key={item.id}>
+            {startsGroup && (
+              <div className="relative pl-12 pt-4 pb-1 short:pt-2">
+                {!isFirst && <span className="absolute left-[23px] inset-y-0 w-0.5 bg-brand-pink/25" />}
+                <span className="font-sans font-bold text-[11px] text-brand-pink uppercase tracking-[0.2em]">
+                  {item.category}
+                </span>
+              </div>
+            )}
+
+            <button
+              type="button"
+              aria-pressed={isActive}
+              onMouseEnter={() => onSelect(item.id)}
+              onFocus={() => onSelect(item.id)}
+              onClick={() => onSelect(item.id)}
+              className="relative w-full pl-12 pr-4 py-3 short:py-2 text-left rounded-xl cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-pink"
+            >
+              {isActive && (
+                <motion.span
+                  layoutId="education-active"
+                  className="absolute inset-0 surface-inset rounded-xl"
+                  transition={{ type: "spring", stiffness: 400, damping: 35 }}
+                />
+              )}
+              <span
+                className={`absolute left-[23px] w-0.5 bg-brand-pink/25 ${isFirst ? "top-1/2" : "top-0"} ${isLast ? "bottom-1/2" : "bottom-0"}`}
+              />
+              {/* Opaque dot (mixed, not alpha), so the rail never shows through it */}
+              <span
+                className={`absolute left-6 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full transition-[background-color,scale] duration-200
+                  ${isActive ? "bg-brand-pink scale-125" : "bg-[color-mix(in_srgb,var(--color-brand-pink)_45%,var(--color-brand-bg))]"}`}
+              />
+              <span
+                className={`relative block font-display font-bold text-base xl:text-lg leading-tight uppercase tracking-wider transition-colors duration-200
+                  ${isActive ? "text-brand-pink" : "text-brand-text/65"}`}
               >
-                <div
-                  onMouseEnter={() => onSelect(item.id)}
-                  className="group relative pl-16 flex items-center"
-                >
-                  {/* DOT */}
-                  <div
-                    className={`absolute left-6 top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full transition-all duration-300 z-10 -translate-x-1/2
-                      ${isActive
-                        ? "bg-brand-pink scale-150 shadow-[0_0_15px_rgba(240,74,117,0.8)]"
-                        : "bg-brand-pink/40 group-hover:bg-brand-pink"
-                      }
-                    `}
-                  />
-
-                  {/* TEXT LABEL */}
-                  <h4
-                    className={`font-display font-bold text-lg uppercase tracking-wider transition-all duration-300
-                      ${isActive
-                        ? "text-brand-text translate-x-2 text-xl"
-                        : "text-brand-text/40 group-hover:text-brand-text/70"
-                      }
-                    `}
-                  >
-                    {item.title}
-                  </h4>
-                </div>
-              </FadeIn>
-            );
-          })}
-        </div>
-      </div>
-    </div>
-  );
-};
+                {item.title}
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  </FadeIn>
+);

@@ -27,6 +27,22 @@
   }
 }
 
+/* fit: desktop window tall enough to lock each section to one screen (Section.tsx).
+   short: desktop window without much height (small laptops) — tighten sizes so sections still fit.
+   nav-open: the Navbar is hovered (mouse), tapped open, or focused by keyboard. */
+@custom-variant fit (@media (min-width: 64rem) and (min-height: 38rem));
+@custom-variant short (@media (min-width: 64rem) and (max-height: 50rem));
+@custom-variant nav-open {
+  .nav[data-open] &, .nav:has(:focus-visible) & {
+    @slot;
+  }
+  @media (hover: hover) {
+    .nav:hover & {
+      @slot;
+    }
+  }
+}
+
 html, body {
   margin: 0;
   padding: 0;

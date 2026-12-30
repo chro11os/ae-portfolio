@@ -20,7 +20,7 @@ export const AboutMobile = () => {
           </h1>
         </FadeIn>
 
-        <FadeIn direction="up" delay={0.2} className="relative w-[80vw] aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl">
+        <FadeIn direction="up" delay={0.2} className="relative w-[80vw] max-w-md aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl">
           <Image
             src="/assets/about-me-section/above-header-photo.png"
             alt="Portrait"
@@ -33,7 +33,7 @@ export const AboutMobile = () => {
       </div>
 
       {/* 2. Bio Content */}
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-6 w-full max-w-2xl mx-auto">
         <FadeIn direction="up" delay={0.3}>
           <h3 className="text-brand-pink text-xs font-bold tracking-[0.3em] uppercase text-center mb-4">
             My Journey
@@ -48,7 +48,7 @@ export const AboutMobile = () => {
       </div>
 
       {/* 3. Quote */}
-      <div className="mt-16 pt-8 border-t border-brand-pink/10">
+      <div className="w-full max-w-2xl mx-auto mt-16 pt-8 border-t border-brand-pink/10">
         <FadeIn direction="up" delay={0.6}>
           <blockquote className="font-display text-lg text-brand-pink italic leading-tight mb-4 text-center">
             {about.quote}

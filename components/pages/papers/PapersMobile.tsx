@@ -64,12 +64,12 @@ export const PapersMobile = () => {
       
       <div className="w-full flex flex-col items-center text-center mb-10">
         <FadeIn direction="down" delay={0.1}>
-          <ParallaxText className="text-[18vw] mb-6 text-brand-pink leading-none">
+          <ParallaxText className="text-[clamp(3.5rem,18vw,8rem)] mb-6 text-brand-pink leading-none">
             {papers.heading}
           </ParallaxText>
         </FadeIn>
 
-        <div className="space-y-4 w-full">
+        <div className="space-y-4 w-full max-w-2xl">
             <FadeIn direction="up" delay={0.2}>
                 <BodyText className="text-brand-text/50 text-xs uppercase tracking-[0.3em] font-bold">
                     {activePaper.type}
@@ -90,7 +90,7 @@ export const PapersMobile = () => {
         </FadeIn>
       </div>
 
-      <FadeIn direction="up" delay={0.5} className="w-full mt-auto">
+      <FadeIn direction="up" delay={0.5} className="w-full max-w-md mt-auto">
         <div className="flex flex-col gap-3 w-full">
           <Button 
             onClick={() => setIsViewerOpen(true)}

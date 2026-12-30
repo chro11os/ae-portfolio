@@ -1,5 +1,5 @@
 "use client";
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 // Navigation Items Configuration
 const navItems = [
@@ -15,8 +15,22 @@ const navItems = [
 export const Navbar = () => {
   const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
+  const navRef = useRef<HTMLElement>(null);
+  const [isOpen, setIsOpen] = useState(false); // tap toggle; mouse hover and keyboard focus open it in CSS (nav-open)
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const closeOnOutsideTap = (e: PointerEvent) => {
+      if (!navRef.current?.contains(e.target as Node)) setIsOpen(false);
+    };
+    document.addEventListener("pointerdown", closeOnOutsideTap);
+    return () => document.removeEventListener("pointerdown", closeOnOutsideTap);
+  }, [isOpen]);
+
   // --- DOCK MAGNIFICATION: scale each button by horizontal distance to the cursor ---
   const handleMouseMove = (e: React.MouseEvent) => {
+    // Row layout with a real mouse only: taps also fire mousemove, and phones stack the buttons
+    if (!window.matchMedia("(hover: hover) and (min-width: 48rem)").matches) return;
     const maxDistance = 150;
     buttonRefs.current.forEach((btn) => {
       if (!btn || btn.offsetWidth < 40) return; // still expanding — its position isn't final yet
@@ -36,18 +50,21 @@ export const Navbar = () => {
   // --- SCROLL HELPER ---
   const scrollToSection = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    setIsOpen(false);
   };
 
   return (
-    <div className="hidden md:block fixed z-[100] top-8 left-8">
-      {/* Collapsed to the menu icon; hover (or keyboard focus) slides the section buttons out to the right */}
-      <nav aria-label="Sections" className="group/nav" onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave}>
-        <div className="flex items-end p-3 rounded-2xl surface-raised">
+    <div className="fixed z-[100] top-4 right-4 md:top-8 md:right-auto md:left-8">
+      {/* Collapsed to the menu icon; hover (or keyboard focus) slides the section buttons out: down on phones, right from md up */}
+      <nav ref={navRef} aria-label="Sections" data-open={isOpen || undefined} className="nav" onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave}>
+        <div className="flex flex-col md:flex-row md:items-end p-1 md:p-3 rounded-2xl surface-raised">
           <button
-            aria-label="Open navigation"
-            className="w-12 h-12 rounded-2xl flex items-center justify-center hover:surface-inset transition-[background,box-shadow]"
+            aria-label="Toggle navigation"
+            aria-expanded={isOpen}
+            onClick={() => setIsOpen((open) => !open)}
+            className="w-11 h-11 md:w-12 md:h-12 rounded-2xl flex items-center justify-center hover:surface-inset transition-[background,box-shadow]"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-6 h-6 text-brand-text/70 group-hover/nav:text-brand-pink transition-colors">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-6 h-6 text-brand-text/70 nav-open:text-brand-pink transition-colors">
               <path d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
@@ -65,7 +82,7 @@ export const Navbar = () => {
   );
 };
 
-// --- NAV BUTTON ---
+// --- NAV BUTTON --- collapsed to zero size and see-through until nav-open
 interface NavButtonProps {
   item: { id: string; label: string; icon: React.ReactNode };
   onClick: () => void;
@@ -78,25 +95,23 @@ const NavButton = React.forwardRef<HTMLButtonElement, NavButtonProps>(({ item, o
       onClick={onClick}
       className="
                 group relative 
-                h-12 rounded-2xl 
+                rounded-2xl 
                 flex items-center justify-center 
                 hover:surface-inset
                 origin-bottom 
-                /* collapsed: zero width, invisible; expanded when the nav is hovered or focused */
-                w-0 ml-0 opacity-0 pointer-events-none
-                group-hover/nav:w-12 group-hover/nav:ml-2 group-hover/nav:opacity-100 group-hover/nav:pointer-events-auto
-                group-focus-within/nav:w-12 group-focus-within/nav:ml-2 group-focus-within/nav:opacity-100 group-focus-within/nav:pointer-events-auto
-                transition-[width,margin,opacity,background,box-shadow,transform] duration-200 ease-out
+                w-11 h-0 md:w-0 md:h-12 opacity-0 pointer-events-none
+                nav-open:h-11 md:nav-open:h-12 md:nav-open:w-12 md:nav-open:ml-2 nav-open:opacity-100 nav-open:pointer-events-auto
+                transition-[width,height,margin,opacity,background,box-shadow,transform] duration-200 ease-out
             "
     >
       <span className={`
-                absolute left-1/2 -translate-x-1/2 
+                absolute right-full mr-3 md:right-auto md:mr-0 md:left-1/2 md:-translate-x-1/2 
                 px-2 py-1 
                 bg-brand-text shadow-md text-white text-[10px] uppercase font-bold tracking-widest rounded-md
-                opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none
+                md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 pointer-events-none
                 whitespace-nowrap
                 z-50
-                top-full mt-2
+                md:top-full md:mt-2
             `}>
         {item.label}
       </span>

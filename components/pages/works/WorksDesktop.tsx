@@ -45,10 +45,10 @@ export const WorksDesktop = () => {
     };
 
     return (
-        <Section className="lg:h-screen lg:max-h-screen lg:overflow-hidden relative bg-brand-bg flex items-center justify-center">
+        <Section className="lg:h-screen lg:py-0 lg:overflow-hidden relative bg-brand-bg flex items-center justify-center">
 
             {/* TOP NAVIGATION DOCK - Z-50 */}
-            <div className="absolute top-8 left-0 right-0 flex justify-center z-50">
+            <div className="absolute top-8 left-0 right-0 flex justify-end pr-8 xl:justify-center xl:pr-0 z-50">
                 <Dock
                     items={works.categories}
                     activeId={activeCategoryId}
@@ -65,7 +65,7 @@ export const WorksDesktop = () => {
                 </FadeIn>
             </div>
 
-            <div className="relative z-10 w-full max-w-[1400px] px-8 h-full grid grid-cols-[450px_1fr] gap-20 items-center">
+            <div className="relative z-10 w-full max-w-[1400px] px-8 h-full grid grid-cols-[2fr_3fr] gap-10 xl:grid-cols-[450px_1fr] xl:gap-20 items-center">
 
                 {/* LEFT COLUMN: Sidebar Info */}
                 <div className="flex flex-col h-full justify-center relative z-10 pt-16">
@@ -76,14 +76,14 @@ export const WorksDesktop = () => {
                             animate={{ opacity: 1, x: 0 }}
                             exit={{ opacity: 0, x: 20 }}
                             transition={{ duration: 0.4, ease: "easeInOut" }}
-                            className="space-y-8"
+                            className="space-y-8 short:space-y-5"
                         >
-                            <h2 className="font-display font-bold text-6xl text-brand-pink uppercase leading-[0.9] tracking-tight">
+                            <h2 className="font-display font-bold text-5xl xl:text-6xl short:text-5xl text-brand-pink uppercase leading-[0.9] tracking-tight">
                                 {activeCategory.title}
                             </h2>
                             <div className="w-24 h-1 bg-brand-pink/30 rounded-full" />
 
-                            <p className="font-sans text-brand-text/60 text-lg leading-relaxed font-light text-justify pr-8">
+                            <p className="font-sans text-brand-text/60 text-base xl:text-lg short:text-sm short:leading-relaxed leading-relaxed font-light text-justify xl:pr-8">
                                 {activeCategory.description}
                             </p>
                         </motion.div>

@@ -14,17 +14,17 @@ export const SkillsMobile = () => {
     return (
         <Section className="flex flex-col items-center justify-start relative overflow-hidden min-h-[100dvh] w-full px-4 pt-20 pb-8">
 
-            {/* BACKGROUND TEXT */}
-            <div className="absolute top-20 flex items-center justify-center pointer-events-none z-0">
+            {/* HEADING */}
+            <div className="pointer-events-none z-0">
                 <FadeIn delay={0.2} duration={1.5}>
-                    <BigDisplay className="text-[35vw] leading-none text-brand-pink/10 select-none tracking-tighter drop-shadow-sm">
+                    <BigDisplay className="text-[clamp(3.5rem,20vw,9rem)] leading-none text-brand-pink/20 select-none tracking-tighter drop-shadow-sm">
                         {skills.heading}
                     </BigDisplay>
                 </FadeIn>
             </div>
 
             {/* MAIN CONTENT */}
-            <div className="z-10 w-full flex flex-col items-center gap-6 mt-10">
+            <div className="z-10 w-full flex flex-col items-center gap-6 mt-8 max-w-2xl">
 
                 {/* SKILLS GRID */}
                 <div className="w-full grid grid-cols-4 gap-4 justify-items-center">

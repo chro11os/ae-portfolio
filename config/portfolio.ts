@@ -2,7 +2,6 @@ export const portfolioConfig = {
   personal: {
     name: "Jaon Ae-dam Gatchalian",
     role: "Motion, Graphics, 3D Designer",
-    logo: "MAPUA",
   },
   landing: {
     heading: "AE-DAM",
@@ -11,7 +10,7 @@ export const portfolioConfig = {
   about: {
     heading: "WHO AM I?",
     bioP1: "Art has been meaningful to me from the very beginning. It became a way for me to express my own feelings, and with the right knowledge and understanding, to communicate ideas that others could also connect with. Art carries multiple meanings and interpretations, and in that way, it has the power to reach, help, and move people.",
-    bioP2: "As I continue my journey as a college student, I have come to realize that art can be more than personal expression. One of the things that continually reignites my passion – especially during moments of exhaustion or near burnout – is learning the true purpose of a designer and a media practitioner. With this role comes responsibility: to create not only for oneself, but for the people who will experience and use the work.",
+    bioP2: "Throughout my years in college, I came to realize that art can be more than personal expression. One of the things that continually reignites my passion – especially during moments of exhaustion or near burnout – is learning the true purpose of a designer and a media practitioner. With this role comes responsibility: to create not only for oneself, but for the people who will experience and use the work.",
     bioP3: "A key lesson I will always carry with me is the Design Thinking process. It taught me to approach design with empathy, intention, and problem-solving at its core. This mindset reshaped how I view creativity – not just as making something visually appealing, but as designing with purpose, clarity, and impact.",
     quote: "“We spend a lot time designing the bridge, but not enough time thinking about the people who are crossing it.”",
     quoteAuthor: "– Dr. Prabhjot Singh, Director of Systems Design at the Earth Institute",
